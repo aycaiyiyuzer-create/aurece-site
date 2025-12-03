@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aurece Fine Dining Menü</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #05070a;
+      color: #f9f9f9;
+      line-height: 1.6;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+    header.hero {
+      text-align: center;
+      padding: 40px 16px 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 32px;
+    }
+    .brand {
+      font-size: 32px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #f4e4c1;
+    }
+    .tagline {
+      margin-top: 8px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(249, 249, 249, 0.7);
+    }
+    .hero-meta {
+      margin-top: 16px;
+      font-size: 13px;
+      color: rgba(249, 249, 249, 0.7);
+    }
+    .hero-meta span + span::before {
+      content: "•";
+      margin: 0 8px;
+      opacity: 0.5;
+    }
+    nav.section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px auto 8px;
+      max-width: 720px;
+    }
+    nav.section-nav a {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 228, 193, 0.4);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #f4e4c1;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    nav.section-nav a:hover {
+      background: rgba(244, 228, 193, 0.1);
+      border-color: #f4e4c1;
+    }
+    .menu-section {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(244, 228, 193, 0.8);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      font-size: 13px;
+      color: rgba(249, 249, 249, 0.7);
+      max-width: 520px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 32px;
+      margin-top: 24px;
+    }
+    .menu-item {
+      padding: 14px 16px 16px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(244, 228, 193, 0.05), #07090d);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .dish-name-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .dish-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .dish-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(244, 228, 193, 0.8);
+      white-space: nowrap;
+    }
+    .ingredients {
+      font-size: 12px;
+      color: rgba(249, 249, 249, 0.75);
+      margin-top: 4px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: rgba(249, 249, 249, 0.7);
+    }
+    .pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 228, 193, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pill span.emoji {
+      font-size: 12px;
+    }
+    .footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      color: rgba(249, 249, 249, 0.6);
+      text-align: center;
+    }
+    @media (max-width: 800px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .brand {
+        font-size: 24px;
+        letter-spacing: 0.18em;
+      }
+      .section-title {
+        font-size: 18px;
+      }
+      .menu-item {
+        padding: 12px 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="brand">AURECE</div>
+      <div class="tagline">Fine Dining Gastronomy Experience</div>
+      <div class="hero-meta">
+        <span>Tasting Menu &amp; À La Carte</span>
+        <span>Seasonal Ingredients</span>
+        <span>Wine &amp; Pairing</span>
+      </div>
+      <nav class="section-nav">
+        <a href="#starter">Starter</a>
+        <a href="#soup">Soup</a>
+        <a href="#main">Main</a>
+        <a href="#fish">Fish</a>
+        <a href="#vegan">Vegan</a>
+        <a href="#raw">Raw</a>
+        <a href="#dessert">Dessert</a>
+      </nav>
+    </header>
+
+    <section id="starter" class="menu-section">
+      <div class="section-label">Category</div>
+      <h2 class="section-title">Starters</h2>
+      <p class="section-desc">Gurmeler için tasarlanmış, paylaşıma uygun soğuk ve sıcak başlangıç tabakları.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Truffle Beet Carpaccio</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, rosemary, ginger, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Foie Gras Terrine</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> thyme, saffron, lemon zest, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Smoked Burrata with Basil Oil</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, lemon zest, sesame, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Lemon Gel Cured Scallops</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, truffle oil, lemon zest, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥜 🐟</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Crispy Artichoke Hearts</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> sesame, saffron, rosemary, lemon zest</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Yuzu Tuna Tartare</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> sesame, miso, rosemary, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🥬</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Goat Cheese Parfait</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, miso, ginger, sesame</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Burnt Leek with Miso</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> truffle oil, sesame, saffron, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🍷 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Caviar Blini</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> garlic, sesame, ginger, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Porcini Arancini</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, ginger, truffle oil, thyme</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Duck Rillette Tartine</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> truffle oil, rosemary, cream, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 🥜</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Compressed Melon with Prosciutto</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> butter, garlic, ginger, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🟡</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Charred Asparagus Salad</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, lemon zest, rosemary, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 🥜</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Black Garlic Tomato Tart</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> cream, lemon zest, thyme, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🥜</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Octopus Mosaic</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> garlic, rosemary, ginger, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Fig & Blue Cheese Crostini</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, thyme, butter, rosemary</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🍷 🥜</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Avocado Lime Crudo</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> butter, truffle oil, saffron, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Salmon Gravlax Rose</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> thyme, garlic, ginger, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">White Asparagus Salad</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, cream, truffle oil, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🍷 🥜</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Roasted Pumpkin Velouté</h3>
+            <div class="dish-tag">Starter</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, ginger, miso, thyme</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="soup" class="menu-section">
+      <div class="section-label">Category</div>
+      <h2 class="section-title">Soups</h2>
+      <p class="section-desc">Mevsimsel ürünlerle hazırlanmış, ipeksi dokulu ve aromatik çorbalar.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Miso Coconut Bisque</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, cream, lemon zest, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🥜</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Lobster Bisque</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, truffle oil, lemon zest, thyme</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Porcini Mushroom Cappuccino</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, saffron, truffle oil, rosemary</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Thai Lemongrass Broth</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> garlic, sesame, cream, lemon zest</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🫘</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Tom Kha Royale</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, miso, thyme, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥛 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Chestnut Velouté</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, truffle oil, butter, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">White Onion Consommé</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, thyme, lemon zest, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 🟡</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Roasted Tomato Basil Soup</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, saffron, thyme, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🟡</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Butternut Squash Ginger Soup</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, truffle oil, rosemary, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Smoked Corn Chowder</h3>
+            <div class="dish-tag">Soup</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> truffle oil, lemon zest, cream, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="main" class="menu-section">
+      <div class="section-label">Category</div>
+      <h2 class="section-title">Mains</h2>
+      <p class="section-desc">Et, kümes hayvanları ve özel şef soslarıyla hazırlanan imza ana yemekler.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Wagyu Beef Tenderloin</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> butter, miso, rosemary, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 🥜</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Sous Vide Lamb Saddle</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, saffron, lemon zest, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🥬</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Duck Breast à l’Orange</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> sesame, saffron, thyme, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Porcini-Crusted Venison</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, cream, lemon zest, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥛 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Miso Black Cod</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, rosemary, thyme, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🥬</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Herb Crusted Veal Loin</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, miso, thyme, sesame</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥛 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Wild Mushroom Risotto</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> cream, butter, lemon zest, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 🌾</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Braised Short Rib</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, lemon zest, truffle oil, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🥬</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Sake Glazed Pork Belly</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> truffle oil, ginger, saffron, garlic</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🌾</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Chicken Supreme with Truffle Jus</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> thyme, butter, rosemary, sesame</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🥬</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Beef Wellington</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, sesame, truffle oil, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Pomegranate Glazed Quail</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> cream, butter, garlic, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🥬</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Persian Saffron Chicken</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, saffron, garlic, lemon zest</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Korean Gochujang Ribs</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, truffle oil, butter, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🍷 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Shiso Crusted Tuna Steak</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, cream, lemon zest, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🐟</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Maple Soy Duck Legs</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> garlic, sesame, rosemary, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Pumpkin Gnocchi</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> truffle oil, lemon zest, garlic, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Saffron Scallop Risotto</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, rosemary, truffle oil, lemon zest</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Moroccan Lamb Tagine</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, soy glaze, sesame, thyme</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🍷 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Cocoa Rubbed Steak</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, ginger, rosemary, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Almond Crusted Halibut</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, lemon zest, truffle oil, thyme</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🐟</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Chanterelle Ravioli</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, rosemary, soy glaze, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🐟</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Charcoal Grilled Iberico Pork</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> thyme, ginger, cream, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🥜</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Truffle Potato Gratin</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> thyme, lemon zest, miso, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Mango Curry Lobster</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, garlic, butter, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🥬</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Blackened Cajun Salmon</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, rosemary, cream, sesame</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Harissa Marinated Lamb</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> cream, truffle oil, lemon zest, rosemary</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Roasted Fennel Chicken</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, soy glaze, truffle oil, sesame</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Sesame Ginger Beef</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, garlic, soy glaze, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Tandoori Monkfish</h3>
+            <div class="dish-tag">Main</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, thyme, cream, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥜 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="fish" class="menu-section">
+      <div class="section-label">Category</div>
+      <h2 class="section-title">Fish & Seafood</h2>
+      <p class="section-desc">Okyanus ve denizlerden ilham alan rafine deniz ürünleri tabakları.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Crispy Skin Sea Bass</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, thyme, cream, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 🐟</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Cedar Plank Salmon</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, thyme, soy glaze, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌾 🫘</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Sole Meunière</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> cream, sesame, thyme, lemon zest</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Miso Glazed Salmon</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, soy glaze, butter, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Butter Poached Lobster</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, garlic, cream, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥛 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Herb-Crusted Swordfish</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, saffron, rosemary, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🟡</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Sea Bream Ceviche</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> cream, truffle oil, garlic, thyme</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Turbot with Beurre Blanc</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> garlic, sesame, thyme, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Charred Octopus</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, thyme, soy glaze, lemon zest</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Mussels in White Wine</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> sesame, miso, rosemary, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥛 🫘</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Scallops with Cauliflower Cream</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, cream, miso, thyme</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">King Prawn Tempura</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, saffron, soy glaze, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 🫘</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Black Ink Risotto with Squid</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, miso, lemon zest, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Basil Crusted Halibut</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, butter, cream, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🐟</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Caviar Topped Trout</h3>
+            <div class="dish-tag">Fish</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, lemon zest, rosemary, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="vegan" class="menu-section">
+      <div class="section-label">Category</div>
+      <h2 class="section-title">Vegan Selection</h2>
+      <p class="section-desc">Bitki bazlı, son derece dengeli ve yaratıcı vegan tabaklar.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Charred Broccoli Steak</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, miso, lemon zest, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Beetroot Tartare</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> cream, truffle oil, thyme, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 🌾</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Coconut Curry Tofu</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, lemon zest, ginger, garlic</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Green Pea Velouté</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> butter, saffron, miso, garlic</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Eggplant Miso Glaze</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, truffle oil, sesame, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥛 🫘</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Smoked Carrot Lox</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, lemon zest, truffle oil, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Pumpkin Seed Pesto Pasta</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, garlic, lemon zest, sesame</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥜 🟡</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Wild Herb Polenta</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, garlic, thyme, rosemary</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🫘</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Saffron Cauliflower Steak</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> thyme, garlic, lemon zest, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Tofu Satay with Peanut Sauce</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, truffle oil, butter, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Quinoa Herb Pilaf</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> butter, soy glaze, miso, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🟡</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Roasted Beet Hummus Plate</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, thyme, truffle oil, garlic</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🌾</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Cashew Ricotta Ravioli</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> thyme, miso, soy glaze, sesame</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥛 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Sweet Potato Ginger Mash</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, thyme, lemon zest, garlic</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Avocado Citrus Tartare</h3>
+            <div class="dish-tag">Vegan</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> butter, saffron, miso, lemon zest</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="raw" class="menu-section">
+      <div class="section-label">Category</div>
+      <h2 class="section-title">Raw & Crudo</h2>
+      <p class="section-desc">Çiğ tekniklerle hazırlanan taze, hafif ve aromatik tabaklar.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Salmon Tartare</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> garlic, rosemary, butter, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🥬</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Tuna Carpaccio</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, garlic, miso, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🌾</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Beef Tataki</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, soy glaze, lemon zest, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🌾</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Yellowtail Crudo</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> truffle oil, ginger, saffron, rosemary</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Truffle Oyster Duo</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, thyme, ginger, rosemary</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🥜</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Tomato Water Ceviche</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, saffron, garlic, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🐟</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Cucumber Dill Gazpacho</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, thyme, sesame, rosemary</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 🐟</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Sea Bass Tiradito</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, butter, miso, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Watermelon Carpaccio</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, sesame, rosemary, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Raw Zucchini Lasagna</h3>
+            <div class="dish-tag">Raw</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, butter, cream, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="dessert" class="menu-section">
+      <div class="section-label">Category</div>
+      <h2 class="section-title">Desserts</h2>
+      <p class="section-desc">Kapanışı taçlandıran, dokusal kontrastlara sahip imza tatlılar.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Dark Chocolate Fondant</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, miso, sesame, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🫘</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Pistachio Crème Brûlée</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, ginger, cream, garlic</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🌰 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Yuzu Cheesecake</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, rosemary, cream, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Vanilla Bean Panna Cotta</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> cream, sesame, saffron, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Hazelnut Opera Cake</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, soy glaze, miso, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥛 🥚</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Matcha Tiramisu</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> lemon zest, rosemary, cream, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🍷 🫘</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Mango Passionfruit Tart</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> garlic, lemon zest, sesame, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Salted Caramel Sphere</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, rosemary, ginger, thyme</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Raspberry Coulis Mille-feuille</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> thyme, rosemary, cream, miso</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🥛</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Lavender Honey Ice Cream</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> saffron, garlic, thyme, soy glaze</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🍷 🌰</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Ruby Chocolate Mousse</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> garlic, rosemary, lemon zest, truffle oil</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🟡 🌾</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Chestnut Mont Blanc</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> sesame, ginger, miso, garlic</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Banoffee Éclair</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, garlic, rosemary, thyme</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🐟 🌾</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Lemon Verbena Sorbet</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, butter, truffle oil, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥚 🫘</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Coconut Lime Parfait</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> miso, thyme, soy glaze, butter</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Blueberry Pavlova</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> rosemary, sesame, thyme, saffron</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: ⚪ 🐟</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Chocolate Truffle Dome</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> ginger, thyme, truffle oil, garlic</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🥬 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🍃 Vejetaryen</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️ Orta</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Red Velvet Soufflé</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, cream, thyme, rosemary</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🟡</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️🌶️🌶️ Çok</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Saffron Milk Cake</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> thyme, soy glaze, miso, ginger</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🫘 🍷</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+        <article class="menu-item">
+          <div class="dish-name-row">
+            <h3 class="dish-name">Pear & Almond Tart</h3>
+            <div class="dish-tag">Dessert</div>
+          </div>
+          <p class="ingredients"><strong>Ingredients:</strong> soy glaze, miso, saffron, cream</p>
+          <div class="meta-row">
+            <span class="pill"><span class="emoji">⚠️</span><span>Alerjen: 🍷 ⚪</span></span>
+            <span class="pill"><span class="emoji">🥗</span><span>Diyet: 🥦 Vegan</span></span>
+            <span class="pill"><span class="emoji">🌶️</span><span>Acılık: 🌶️ Az</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Aurece Fine Dining · Örnek bir gastronomi projesi menü tasarımı · Bu sayfa eğitim/ödev amaçlı hazırlanmıştır.
+    </footer>
+  </div>
+</body>
+</html>
